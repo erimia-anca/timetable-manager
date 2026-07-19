@@ -95,4 +95,6 @@ Other planned improvements include:
 
 ## ✦ Video
 
-https://github.com/user-attachments/assets/9e4f8f83-a056-499d-86ee-88924dec0738
+[https://github.com/user-attachments/assets/9e4f8f83-a056-499d-86ee-88924dec0738](https://github.com/user-attachments/assets/5d67aca4-dbd5-4eb3-ac36-a38593de73d7)
+
+https://github.com/user-attachments/assets/6be159dd-a8c4-497e-9927-8d55314c48a2
