@@ -1,4 +1,4 @@
-## ✦ AI Documentation Assistant
+## ✦ Timetable Manager
 
 ### ✦ About the project
 
