@@ -81,7 +81,7 @@ Through this project, I learned more about:
 
 This project was completed under the requirements of a university assignment.
 
-One of the assignment constraints was not using switch-case statements, so the menu logic is implemented using multiple if statements. In the future, I plan to refactor the menu using a switch-case structure to improve readability and maintainability.
+The project was initially implemented using multiple if statements, as required by the university assignment constraints. However, I later explored the use of switch-case statements as an alternative for organizing menu operations, which can improve code readability and maintainability.
 
 Other planned improvements include:
 
