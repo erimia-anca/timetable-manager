@@ -43,163 +43,201 @@ int main()
     Stack <task> istoric;
     do{
       cin>>x;
-      if(x==1){
-        ///Add a new task
-        cin>>tache.id;
-        if(verificareid(tache.id)){
-            idfolosit[tache.id] = 1; // verificare id valid/invalid
-        }
-        else{
-            cout<<"ID INVALID!!";
-            break;
-        }
-        cin>>tache.descriere;
-        cin>>tache.priority;
+      switch(x){
+        case 1:
+            {
+                ///Add a new task
+                cin>>tache.id;
+                if(verificareid(tache.id)){
+                    idfolosit[tache.id] = 1; // verificare id valid/invalid
+                }
+                else{
+                    cout<<"ID INVALID!!";
+                    break;
+                }
+                cin>>tache.descriere;
+                cin>>tache.priority;
 
-        if(tache.priority >= 1 && tache.priority <= 5){ //verificare priority
-            collection.enqueue(tache);
-            cout<<"Task added successfully:"<<endl;
-            cout<<"ID: "<<tache.id<<", Decriprion: "<<tache.descriere<<", Priority: "<<tache.priority<<endl;
-            waiting8++;
-        }
+                if(tache.priority >= 1 && tache.priority <= 5){ //verificare priority
+                    collection.enqueue(tache);
+                    cout<<"Task added successfully:"<<endl;
+                    cout<<"ID: "<<tache.id<<", Decriprion: "<<tache.descriere<<", Priority: "<<tache.priority<<endl;
+                    waiting8++;
+                }
 
-        else{
-            cout<<"PRIORITY INVALID!!";
-            break;
-        }
+                else{
+                    cout<<"PRIORITY INVALID!!";
+                    break;
+                }
+                break;
 
-      }
-
-      if(x==2){
-        if(collection.isEmpty() == 0){
-            task headdeq = collection.dequeue(); //iau headul si il retin intr-un task separat
-            cout<<"Processed task:"<<endl;
-            cout<<"ID: "<<headdeq.id<<", Decriprion: "<<headdeq.descriere<<", Priority: "<<headdeq.priority<<endl;
-            idfolosit[headdeq.id] = -1;
-
-            istoric.push(headdeq); //mut taskul procesat in stack unde retin doar ce este procesat
-            processed8++;
-            waiting8--;
-        }
-        else{
-            cout<<"NO TASK IN WAITING"<<endl;
-        }
-      }
-
-      if(x==3){
-        if(istoric.isEmpty()){
-            cout<<"No task processed!!"<<endl;
-        }
-        else{
-            task taskproc = istoric.peek(); //folosesc peek ca sa extrag taskul procesat anterior
-            istoric.pop();//il scot din stack
-            collection.enqueue(taskproc);//il introduc in queue din nou
-
-            ///!!!!din stack trebuie sa iau ultimul task procesat nu primul
-
-                cout<<"Undo succesful. Restored task:"<<endl;
-                cout<<"ID: "<<taskproc.id<<", Decriprion: "<<taskproc.descriere<<", Priority: "<<taskproc.priority<<endl;
-                idfolosit[taskproc.id] = 1;
-                ///collection.display();
-                succesfull8++;
-                waiting8++;
-                processed8--;
-
-        }
-
-      }
-
-      if(x==4){
-        if(collection.isEmpty() == 0){
-            cout<<"Waiting tasks:"<<endl;
-            collection.display2();
-        }
-        else{
-            cout<<"No waiting tasks!!"<<endl;
-        }
-      }
-
-      if(x==5){
-        Stack <task> copie_istoric = istoric;
-        cout<<"Processed task history:"<<endl;
-        if(copie_istoric.isEmpty()){
-            cout<<"No processed tasks!!"<<endl;
-        }
-
-        else while (!copie_istoric.isEmpty()){
-            task aux = copie_istoric.peek();
-            cout<<"ID: "<<aux.id<<", Decriprion: "<<aux.descriere<<", Priority: "<<aux.priority<<endl;
-            copie_istoric.pop();
-        }
-
-      }
-
-      if(x==6){
-        cin>>k;
-        while (k > 0){
-            if(collection.isEmpty() == 0){
-            task headdeq = collection.dequeue(); //iau headul si il retin intr-un task separat
-            cout<<"Processed task:"<<endl;
-            cout<<"ID: "<<headdeq.id<<", Decriprion: "<<headdeq.descriere<<", Priority: "<<headdeq.priority<<endl;
-            cout<<endl;
-
-            istoric.push(headdeq); //mut taskul procesat in stack unde retin doar ce este procesat
             }
-            else{
-                cout<<"NO TASK IN WAITING"<<endl;
+
+        case 2:
+            {
+                if(collection.isEmpty() == 0){
+                    task headdeq = collection.dequeue(); //iau headul si il retin intr-un task separat
+                    cout<<"Processed task:"<<endl;
+                    cout<<"ID: "<<headdeq.id<<", Decriprion: "<<headdeq.descriere<<", Priority: "<<headdeq.priority<<endl;
+                    idfolosit[headdeq.id] = -1;
+
+                    istoric.push(headdeq); //mut taskul procesat in stack unde retin doar ce este procesat
+                    processed8++;
+                    waiting8--;
+                }
+                else{
+                    cout<<"NO TASK IN WAITING"<<endl;
+                }
+
+                break;
+
+            }
+
+        case 3:
+            {
+                if(istoric.isEmpty()){
+                    cout<<"No task processed!!"<<endl;
+                }
+                else{
+                    task taskproc = istoric.peek(); //folosesc peek ca sa extrag taskul procesat anterior
+                    istoric.pop();//il scot din stack
+                    collection.enqueue(taskproc);//il introduc in queue din nou
+
+                    ///!!!!din stack trebuie sa iau ultimul task procesat nu primul
+
+                        cout<<"Undo succesful. Restored task:"<<endl;
+                        cout<<"ID: "<<taskproc.id<<", Decriprion: "<<taskproc.descriere<<", Priority: "<<taskproc.priority<<endl;
+                        idfolosit[taskproc.id] = 1;
+                        ///collection.display();
+                        succesfull8++;
+                        waiting8++;
+                        processed8--;
+
+                }
+                break;
+
+            }
+
+        case 4:
+            {
+
+                if(collection.isEmpty() == 0){
+                    cout<<"Waiting tasks:"<<endl;
+                    collection.display2();
+                }
+                else{
+                    cout<<"No waiting tasks!!"<<endl;
+                }
                 break;
             }
-            k--;
-        }
-      }
-
-      if(x==7){
-        cin>>search_id7;
-        Stack <task> copie_istoric = istoric; //fara o copie in istoric nu pot da ulterior display la processed tasks pentru ca se sterg
-        Queue <task> copie_collection = collection;
-        if(idfolosit[search_id7] == 1){//1 daca task este in queue
-            cout<<"Task in waiting!!"<<endl;
-                copie_collection.searchById(search_id7); //functie in queue1.h
-            }
-
-        else if(idfolosit[search_id7] == -1){//-1 daca este in stack
-                cout<<"Task is processed!!";
+        case 5:
+            {
+                Stack <task> copie_istoric = istoric;
+                cout<<"Processed task history:"<<endl;
                 if(copie_istoric.isEmpty()){
                     cout<<"No processed tasks!!"<<endl;
                 }
 
                 else while (!copie_istoric.isEmpty()){
                     task aux = copie_istoric.peek();
-                    if(search_id7 == aux.id){ //daca search id este egal cu id din peek
-                        cout<<"ID: "<<aux.id<<", Decriprion: "<<aux.descriere<<", Priority: "<<aux.priority<<endl;
-                    }
+                    cout<<"ID: "<<aux.id<<", Decriprion: "<<aux.descriere<<", Priority: "<<aux.priority<<endl;
                     copie_istoric.pop();
                 }
+                break;
             }
-        else {
-            cout<<"Task not found!!";
-        }
 
+            case 6:
+            {
+                cout<<"How many tasks do you want to process? ";
+                    cin>>k;
+
+                    if(k <= 0){
+                        cout << "Invalid number of tasks!!" << endl;
+                        break;
+                    }
+
+                    int processed = 0;
+
+                    while(k > 0 && !collection.isEmpty()){
+                        task headdeq = collection.dequeue();
+                        cout<<"Processed task:"<<endl;
+                        cout<<"ID: "<<headdeq.id
+                            <<", Description: "<<headdeq.descriere
+                            <<", Priority: "<<headdeq.priority<<endl;
+
+                        idfolosit[headdeq.id] = -1;
+                        istoric.push(headdeq);
+                        processed8++;
+                        waiting8--;
+                        processed++;
+                        k--;
+                    }
+
+                    if(processed == 0){
+                        cout<<"No waiting tasks!!"<<endl;
+                    }
+                    else if(k > 0){
+                        cout<<"No more tasks available!!"<<endl;
+                    }
+                    break;
+            }
+
+            case 7:
+                {
+                    cin>>search_id7;
+                    Stack <task> copie_istoric = istoric; //fara o copie in istoric nu pot da ulterior display la processed tasks pentru ca se sterg
+                    Queue <task> copie_collection = collection;
+                    if(idfolosit[search_id7] == 1){//1 daca task este in queue
+                        cout<<"Task in waiting!!"<<endl;
+                            copie_collection.searchById(search_id7); //functie in queue1.h
+                        }
+
+                    else if(idfolosit[search_id7] == -1){//-1 daca este in stack
+                            cout<<"Task is processed!!";
+                            if(copie_istoric.isEmpty()){
+                                cout<<"No processed tasks!!"<<endl;
+                            }
+
+                            else while (!copie_istoric.isEmpty()){
+                                task aux = copie_istoric.peek();
+                                if(search_id7 == aux.id){ //daca search id este egal cu id din peek
+                                    cout<<"ID: "<<aux.id<<", Decriprion: "<<aux.descriere<<", Priority: "<<aux.priority<<endl;
+                                }
+                                copie_istoric.pop();
+                            }
+                        }
+                    else {
+                        cout<<"Task not found!!";
+                    }
+                    break;
+
+                }
+
+            case 8:
+                {
+                    cout<<"Statistics:"<<endl;
+                    cout<<"Waiting tasks: "<<waiting8<<endl;
+                    cout<<"Processed tasks: "<<processed8<<endl;
+                    cout<<"Successful undo operations: "<< succesfull8<<endl;
+                    break;
+                }
+
+            case 0:
+                {
+                  cout<<"Program terminated.";
+                    return 0;
+                }
+
+            default:
+                {
+                    cout<<"Invalid menu option!!";
+                    break;
+                }
       }
 
-      if(x==8){
-        cout<<"Statistics:"<<endl;
-        cout<<"Waiting tasks: "<<waiting8<<endl;
-        cout<<"Processed tasks: "<<processed8<<endl;
-        cout<<"Successful undo operations: "<< succesfull8<<endl;
-      }
 
-      if(x==0){
-        cout<<"Program terminated.";
-        return 0;
+    }while (x != 0);
 
-      }
-
-
-
-    }while (x >= 1 && x <= 8);
-
-    cout<<"Invalid menu option!!";
 
 
     return 0;
